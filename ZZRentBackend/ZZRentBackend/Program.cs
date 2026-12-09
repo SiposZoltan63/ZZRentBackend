@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using ZZRent.Data;
 using Scalar.AspNetCore;
@@ -16,6 +15,16 @@ builder.Services.AddDbContext<ZZRentDbContext>(options =>
     )
 );
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactDev", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -30,6 +39,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("AllowReactDev");
 
 app.UseAuthorization();
 
