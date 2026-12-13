@@ -12,6 +12,7 @@ namespace ZZRent.Data
         public DbSet<Vehicle> Vehicles { get; set; }
         public DbSet<Driver> Drivers { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<Rent> Rents { get; set; }
 
     }
 }
