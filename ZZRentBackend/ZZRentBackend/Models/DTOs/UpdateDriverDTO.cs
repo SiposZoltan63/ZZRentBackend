@@ -2,13 +2,13 @@
 
 namespace ZZRent.Models.DTOs
 {
-    public class UpdateSoforDTO
+    public class UpdateDriverDTO
     {
         [Required]
         [StringLength(100)]
-        public string nev { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
         [StringLength(20)]
-        public string? telefonszam { get; set; }
+        public string? PhoneNumber { get; set; }
     }
 }

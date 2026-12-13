@@ -9,7 +9,8 @@ namespace ZZRent.Data
         {
 
         }
-        public DbSet<Auto> Autok { get; set; }
-        public DbSet<Sofor> Soforok { get; set; }
+        public DbSet<Vehicle> Vehicles { get; set; }
+        public DbSet<Driver> Drivers { get; set; }
+
     }
 }
